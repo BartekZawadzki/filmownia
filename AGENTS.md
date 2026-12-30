@@ -48,6 +48,7 @@ Decide yourself: sizes, seconds, drawings, lens, limits of the checks (keep them
 - Say what was measured, what you looked at (which stills), and what nobody has seen yet. "FILM PASS" means feet, mouths and stills are in order, not that the film is good.
 - Known limits stand at the end of `film-bake`. When a shot needs more than the kit can do, name another road instead of fighting for hours.
 - No real person's face or voice without their yes; no characters, music or looks of other people's films.
+- Anything that costs money (pictures, voices, clips) and anything that goes public waits for the person's yes: say what, how many and how much first.
 
 ## Slow or heavy
 A close-up of an actor from code takes about a second a drawing at full size, one of a cut plate under a tenth of that; a scene of a minute ten to twenty minutes. Use `--draft` for motion, bake only the shots you changed, one bake at a time, in the background. `bake/` can always be deleted; `films/<name>/shots`, `voice`, `plates` cannot.
