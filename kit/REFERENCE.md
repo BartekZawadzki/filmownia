@@ -26,8 +26,12 @@ Subtitles come from `says`, a sentence at a time while the voice runs. Your own 
 
 ## Layers
 **Picture**: `pic` (a function that paints on a canvas, with `.size`, or '/film/plates/x.webp'), `at` [x, y, w, h], `depth` (how much the camera moves it, 1 = with the figures), `alpha`, `tint` [r, g, b], `map` '/film/plates/x-map.png' with `wind` (green) and `shift` [x, y] (red = near).
-**Living plate**: a picture with `rig` and `face`:
-`rig.mouth` { left [x, y], right [x, y], chin, open 0.75, smile 60, dark, teeth, tongue } · `rig.eyes` [{ x, y, w, h, brow, at, skin }] twice, the eye on the left of the picture first · `rig.head` [x, y of the neck, radius] · `turn`, `nod` 1, `near` 0.16, `breath` 0.006. Points in 0 to 1 of the picture; w, h, chin, brow, radius in heights of it; `at` = how open the painted eye is (0.8).
+`crisp: true` = twice the size with clean line edges, `soft` = out of focus in thousandths of the height (1 to 4), `light` { x, y, reach, power, colour } warm or cold light from a point of the picture (with `map` it knows near from far), `fire` [x, y, w, h] = only the yellow of that box burns, `flames` how strongly.
+**Air**: `{ air: 'dust' | 'ember' | 'snow' | 'steam', at, many, size, speed, alpha, colour, glow, edge, depth }`.
+**Camera** `rest` { x, y, zoom }: where all layers lie exactly as painted. Without it a layer with `depth` under 1 stands beside its place.
+**Cut a plate**: `plates/x.split.json` { outline: [[x, y], …], glass: [{ box: [x, y, w, h], like: [r, g, b], within, speck }], wipe: [[x, y, w, h]] } → `film.mjs split <film> plates/x.webp` → `x-figure.png`, `x-back.png`. glass = panes become holes, painted flakes in them go too; wipe = painted steam or smoke taken off the place.
+**Living plate**: a picture with `rig` and `face`, and `sway: [how far, …]` for what hangs:
+`rig.mouth` { left [x, y], right [x, y], chin, open 0.75, smile 60, dark, teeth, tongue } · `rig.eyes` [{ x, y, w, h, brow, at, skin }] twice, the eye on the left of the picture first · `rig.head` [x, y of the neck, radius] · `rig.cut` true when the plate was split · `rig.lash` height of the painted lashes in half eyes (0.3 to 0.42) · `rig.look` how far the iris goes (0.8) · `rig.sway` [{ x, y, len, wide }] twice at most, root of what hangs · mouth also: `curve`, `line` (0.0024 to 0.0032) · `skin` = '#hex' or [x, y] of clean skin on the plate · `turn`, `nod` 1, `near` 0.16, `breath` 0.006. Points in 0 to 1 of the picture; w, h, chin, brow, radius in heights of it; `at` = how open the painted eye is (0.8).
 **Actor**: `who` (from cast.js), `pose`, `camera` { from, to, lens (degrees), roll }, `light` { from, tint, rimFrom, rim 0 to 1, shade }, `line` { width, alpha, depth, slope }.
 
 ## Pose

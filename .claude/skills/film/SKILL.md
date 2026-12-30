@@ -32,7 +32,7 @@ Do not polish shot 1 before step 6 is accepted for the whole film. Do one shot o
 | Road | Take it when | Its weak side |
 |---|---|---|
 | **A. Actor from code** (`demo/shots/01…03`) | the person walks, runs, turns, points, comes back in many shots; the face must stay the same from every side | simple drawing; a new person costs an hour or two |
-| **B. Living plate** (`04-plansza`) | a beautiful painted close or half figure speaks, listens, looks | no big turns (about 7 degrees), no steps |
+| **B. Living plate** (`04-plansza`) | a beautiful painted close or half figure speaks, listens, looks. **When good plates exist this is the road with the best picture** | no big turns (about 8 degrees), no steps |
 | **C. Generated clip** (picture to video) | crowds, water, fire, animals, cloth, one gesture without words | faces drift, hands melt, it cannot be corrected, only made again. At most 3 s; begin AND end from plates of the bible |
 | **D. Model and captured motion** (Blender, GLB) | fights, dances, many people from many sides | needs rig and cleaning; render to pictures with the same line and two tones |
 | **E. A still with life** | a view, a thing, a pause | only with a reason, 2 s, and something in it lives |
@@ -52,6 +52,7 @@ Default: people who speak = B when a good plate exists, else A. Feet on the grou
 2. `node kit/unpack.mjs episode.html <folder>`: pictures, voices, clips as files. The original stays as it is.
 3. Choose the ten shots that hurt most: a standing person who should walk, a shout with a still mouth. Do not begin with the whole series.
 4. Speaking close-ups → road B on the old plate. Walking and running → road A or D. Views stay.
+   A joke or a feeling told only by a drawing gets its face back; add the listener's shot. Compare against THEIR best episode, never against our sample.
 5. One scene of 20 to 30 s beside the old one, both shown to the maker. Only after the yes the rest.
 
 ## Who judges

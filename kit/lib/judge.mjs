@@ -20,7 +20,7 @@ export function judge(S) {
     const kinds = new Set(on.map(x => x.f.v)).size; say('mouth', on.length < 3 || m > .34, `the same mouth for ${m.toFixed(2)} s of voice${m > .34 ? ` at ${mAt.toFixed(2)} s` : ''} (limit 0.34)`); say('shapes', kinds < Math.min(5, 2 + dur), `${kinds} mouth shapes in the voice (at least ${Math.min(5, Math.ceil(2 + dur))})`); say('open', open < .4, `mouth open in ${Math.round(open * 100)} % of the voice (at least 40)`);
     if (/[mbp]/i.test(S.says || '') && (S.says.match(/[mbp]/gi).length > 1)) say('lips', !F.some(x => x.f.v === 'MBP'), 'lips meet on m, b, p');
   }
-  let bl = 0, long = 0, r = 0; for (const x of F) { if (x.f.lid < .12) { if (!r) bl++; r += 1 / hz; long = Math.max(long, r); } else r = 0; } if (dur > 5) say('blink', !bl, `${bl} blinks in ${dur} s`); if (bl) say('lids', long > .34 && !S.still, `eyes shut for ${long.toFixed(2)} s at most (limit 0.34)`);
+  let bl = 0, long = 0, r = 0; for (const x of F) { if (x.f.lid < .12) { if (!r) bl++; r += 1 / hz; long = Math.max(long, r); } else r = 0; } if (dur > 5) say('blink', !bl || bl / dur > .6, `${bl} blinks in ${dur} s${bl / dur > .6 ? ': nervous (at most 6 in 10 s)' : ''}`); if (bl) say('lids', long > .34 && !S.still, `eyes shut for ${long.toFixed(2)} s at most (limit 0.34)`);
   if (dur > 1.5) { const span = [0, 1, 2].map(i => { const v = F.map(x => x.f.head?.[i] || 0); return Math.max(...v) - Math.min(...v); }), s = Math.max(...span); say('head', s < .012, `the head moves ${(s * 57.3).toFixed(1)} degrees (at least 0.7)`); }
   return o;
 }

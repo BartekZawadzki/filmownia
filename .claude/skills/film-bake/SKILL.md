@@ -56,7 +56,8 @@ A picture that costs a second cannot be live at any price; baked, it costs the v
 
 ## Limits, said plainly
 - The actor is made of soft shapes with a drawn face. It gives a clear cel figure, not a painted one; long loose dresses, beards and crowds are work.
-- A plate turns by about 7 degrees and does not walk.
+- A plate turns by about 8 degrees and does not walk. Its cut-out leaves a smeared hole behind the figure: right for small moves and a soft place, not for a person who leaves the picture.
+- A drawing of a cut plate at 1080p costs 45 to 75 ms (RTX 4050) once made ready: 24 s of film were baked in under a minute. The sample film shows what the machine can do; how it LOOKS is decided by the plates.
 - Tested on Windows with an NVIDIA card. macOS and Linux paths are in `lib/browser.mjs`, not tried. Without a card `FILM_SOFTWARE=1` may work, very slowly.
 - Arms are smooth tubes with one cuff; folds must be added as shapes or hidden by the size of the shot.
 - Mouth times are shared out from the text, not recognised from the sound.

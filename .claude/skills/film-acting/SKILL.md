@@ -50,13 +50,24 @@ calm, warm, fear, anger, grief, wonder, doubt, tired (`MOOD`). A change takes 0.
 ## Road A: actor from code
 `perform({ line, mood, look, head, seed })` gives `face(t)`; hand it to the pose. Look at five stills: loudest vowel, an m, shut eyes, the change of mood, the end. A new person: copy `cast.js`, change the numbers of `face` one by one, and look at front, three-quarter and profile each time.
 
-## Road B: painted plate
-1. A plate with a **shut mouth, open eyes, clear light on the face**, at least 1600 px high for a close shot, better figure and background in two files (the background would bend with the head).
-2. `film.mjs grid <film> plates/x.webp`, read the marks: corners of the mouth, chin (from the mouth line down, in heights), both eyes (centre, half width, half height, distance to the brow), neck, radius of the head.
-3. Pick the skin colour of the lid beside the eye; the lash takes the dark of the mouth.
-4. Stills at rest, at A, at MBP, eyes shut, head at both ends. Rest must look exactly like the plate.
-5. Limits: yaw and pitch 0.12, roll 0.1, opening `open` 0.5 to 0.8. More tears hair and collar. Need more → road A or a second plate and a cut.
-Beards and hands over the mouth: paint a plate without them, or let the person turn away or be heard from outside the picture.
+## Road B: painted plate (the best close-ups come from here)
+The face is made of the plate's OWN pixels: the painted lash line comes down, the painted iris moves, the painted lip line opens. Never lay small patches of a mouth or an eye over it: patches of 85 x 42 px, blown up three times, were the weakest spot of a series whose plates were 1600 px wide.
+1. A plate with a **shut mouth, open eyes, clear light on the face**, 1600 px wide or more.
+2. `film.mjs grid <film> plates/x.webp` → write `plates/x.split.json` { outline } (30 to 40 points, within 1.5 % of the edge) → `film.mjs split`. Look at both pictures on magenta. Now the head turns and the wall stays; `rig.cut: true`.
+3. Marks, from a grid of the face alone (crop, scaled to 1600): corners of the mouth, `curve` (how far the middle of the shut mouth hangs under its corners), chin, both eyes (the white, not the lashes), distance to the brow, a clean place of skin for the lid (`skin: [x, y]`), neck, radius of the head.
+4. `crisp: true` for the figure, `soft` 1 to 4 for the place behind.
+5. Look at the face cropped, at full size, at: rest, loudest A, half shut, shut, look to the side, each mood.
+
+| What you see | Mend |
+|---|---|
+| chin to a point on A | `open` down to 0.6 to 0.7, `chin` = the true distance to the chin |
+| two lines round the open mouth | `mouth.line` a little wider: the painted lip line must be passed over |
+| white under a shut lid, dashes at the corner | centre and size of the eye: the ellipse must hold the whole white |
+| eye pulled tall under a raised brow | `lift` down, `brow` = true distance |
+| shadow-coloured lid | another `skin` point |
+| nervous | blinks: at most 6 in 10 s, 1.5 s apart (`check` says so) |
+
+Limits: yaw and pitch 0.15, roll 0.08, one plate = one angle. **A talk needs two sizes of the same plate** (zoom 1.3 and 2.2), and one shot of the listener without words: that shot is where the scene becomes funny or sad. Beards work when the lips can be seen. Hands over the mouth: hear the person from outside the picture.
 
 ## Road C: generated clips
 No speaking faces. Lips will not fit, and the next clip has another face. A clip of a person: under 3 s, first and last picture from the same sheet, then compare the last one with the sheet at double size.

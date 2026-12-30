@@ -35,7 +35,14 @@ In code the bible IS `cast.js` and `places.js`. A shot takes the person from the
 3. Order: mouth shut, eyes open, hands away from the face, no text, figure on a plain ground if it is to move apart from the background.
 4. Lay the new face over the sheet at double size: distance of the eyes, width of the jaw, hair line, scar and its SIDE. A tenth off → again.
 5. Three tries without a hit: change the road (actor from code), not the tenth try.
-6. Correct at full size, then scale. A plate under the height of the film is not made sharp by a filter.
+6. Correct at full size, then scale. `crisp: true` doubles a cel plate and cleans its lines (1600 px wide held a zoom of 1.9 in a 1080p film); it cannot invent what is not there: a clip of 832 x 472 stays a clip of 832 x 472.
+
+## A plate that breathes: layers, light, air
+- Cut it (`film.mjs split`), then far to near: view behind the window → `air: 'snow'` → place (`soft` 1 to 4) → `air: 'ember'` or `'dust'` → figure → `air: 'steam'` → a little dust in front.
+- What is painted and should move goes out of the plate first: window panes by `glass`, steam and smoke by `wipe`. Painted snow beside falling snow is worse than no snow.
+- One light that lives: `light` on figure AND place with the same `flicker(t)`; a fire also moves its flames (`fire`). Power 0.2 to 0.6; look whether white cloth still has its folds.
+- What hangs answers late: `sway` for a plait, an earring, a strap, fed by where the head was a quarter of a second ago.
+- Camera: `rest` is where the plate stands as painted; the move goes 3 to 6 % from there, a push in 10 to 40 %. Between two shots of one person the size changes by 1.4 or more, or the cut jumps.
 
 ## Contact sheet: look at the film as one page
 One still a shot in order (`film.mjs still` or `ffmpeg -vf "fps=1/3,scale=480:-2,tile=6x6"`). Look for: a face that is older or thinner, a colour that jumps, a scar that changed sides, light from the other side in the same scene, three pictures alike. Do it after step 6 and again before the cut.

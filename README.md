@@ -2,9 +2,11 @@
 
 Paczka do robienia filmów animowanych razem z Claude: osiem skilli (instrukcji dla agenta) i mały silnik, który rysuje ujęcia na karcie graficznej i **wypala je raz** do zwykłego wideo.
 
+**Najlepszy obraz dają Twoje własne plansze.** Paczka odcina postać od tła i ożywia samą planszę: usta, powieki, oczy, brwi, głowę, warkocz, światło ognia, śnieg za oknem. Kreska i kolory zostają Twoje.
+
 ![Cztery ujęcia z filmu próbnego](docs/latarnik.webp)
 
-Film próbny (14 sekund, wszystko narysowane kodem): [docs/latarnik.mp4](docs/latarnik.mp4). Nie ma w nim głosu, tylko kroki i wiatr: pokazuje ruch, usta i spójność postaci.
+[docs/latarnik.mp4](docs/latarnik.mp4) to **test mechaniki, nie wzór wyglądu**: 14 sekund narysowane w całości kodem, bez malarza i bez głosu. Sprawdza chód, usta i spójność postaci na nowym komputerze.
 
 ## Start
 
@@ -32,14 +34,16 @@ Swoje filmy trzymaj w `films/`. Ten folder nie należy do paczki, więc `git pul
 | cały odcinek siedzi w stronie i musi się pobrać przed pierwszym obrazem | do kliknięcia pobiera się tylko strona i plakat |
 | usta otwierają się od głośności | jedenaście kształtów ust, z tekstu kwestii |
 | plansza przesuwana pod kamerą | postać stawia kroki, a stopa zostaje tam, gdzie stanęła |
+| usta i oczy to małe naklejki na planszy | ruszają się piksele samej planszy, w pełnej ostrości |
+| tło jedzie razem z postacią | postać odcięta od tła, osobna ostrość i osobny ruch |
 | twarz co ujęcie trochę inna | jedna postać dla całego filmu albo jedna plansza z ruchomą twarzą |
 
-Stare plansze i głosy się nie marnują: `kit/unpack.mjs` wyjmuje je z odcinka, a gotowa plansza z zamkniętymi ustami może mówić, mrugać i ruszać głową.
+Stare plansze i głosy się nie marnują: `kit/unpack.mjs` wyjmuje je z odcinka, a gotowa plansza z zamkniętymi ustami może mówić, mrugać, patrzeć i ruszać głową. Powiedz agentowi: „Weź najlepszą scenę z tego odcinka, ożyw jej plansze i pokaż mi starą i nową wersję obok siebie”.
 
 ## Czego ta paczka nie umie
 
 - Postać z kodu jest prosta i czysta, nie malarska. Najpiękniejsze zbliżenia nadal dają Twoje plansze.
-- Plansza obraca głowę o około 7 stopni i nie chodzi. Do chodzenia jest postać z kodu.
+- Plansza obraca głowę o około 8 stopni i nie chodzi. Do chodzenia jest postać z kodu.
 - Usta są rozłożone w czasie według tekstu, a nie rozpoznane z dźwięku. Przy bardzo bliskim ujęciu trzeba je poprawić ręcznie.
 - Sprawdzone na Windows z kartą NVIDIA. Na Macu i Linuksie powinno działać, ale nikt tego jeszcze nie sprawdził.
 - Czy scena wzrusza albo śmieszy, powie tylko człowiek.

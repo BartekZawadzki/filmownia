@@ -23,7 +23,7 @@ So here a film is **drawn slowly once, checked, and shown as plain video.** Live
 | the kit, the page, old episodes | `film-bake` |
 | "what is wrong with it", "is it finished" | `film-check` |
 
-2. First time on a computer: `node kit/film.mjs doctor`, `node kit/lib/judge.mjs --self-test`, `node kit/audit.mjs --self-test`, then the demo: `node kit/film.mjs new films/proba`, `still`, `bake --draft`, `check --draft`, `cut --draft`. `check --draft` says DRAFT PASS; FILM PASS comes only from the full size.
+2. First time on a computer: `node kit/film.mjs doctor`, `node kit/lib/judge.mjs --self-test`, `node kit/lib/split.mjs --self-test`, `node kit/audit.mjs --self-test`, then the demo: `node kit/film.mjs new films/proba`, `still`, `bake --draft`, `check --draft`, `cut --draft`. `check --draft` says DRAFT PASS; FILM PASS comes only from the full size.
 3. New work lives in `films/<name>`. Do not change `kit/` for one film; if the engine itself lacks something, say so, change it in a separate step and run the demo again.
 4. Fields of shots, poses, rigs: `kit/REFERENCE.md`. Working examples: `kit/demo/shots/`. Copy one, then change it.
 5. **Look at your pictures.** After every change of a shot: `still` at 4 to 6 moments, open the sheet, name what is wrong, mend, look again. A shot nobody looked at is not done, whatever `check` says.
@@ -31,7 +31,7 @@ So here a film is **drawn slowly once, checked, and shown as plain video.** Live
 7. One shot of each road to the end, shown to the person, before ten are begun.
 
 ## Improving episodes that exist
-Never touch the originals. `node kit/audit.mjs <folder>` → tell the person the three worst things in plain words → `node kit/unpack.mjs <episode.html> <new folder>` → choose about ten shots with them → rebuild one scene of 20 to 30 seconds → show old and new side by side → go on after their yes. Painted close-ups become living plates; people who walk or run become actors from code; views stay.
+Never touch the originals. `node kit/audit.mjs <folder>` → tell the person the three worst things in plain words → `node kit/unpack.mjs <episode.html> <new folder>` → choose about ten shots with them → rebuild one scene of 20 to 30 seconds → show old and new side by side → go on after their yes. Painted close-ups become living plates (`film.mjs split`, then the marks; the steps are in `film-acting`, road B): the bar is their own best episode, not the sample film, which only tests the machine; people who walk or run become actors from code; views stay.
 
 ## Ask, or decide?
 Decide yourself: sizes, seconds, drawings, lens, limits of the checks (keep them), file names. Ask: what the story means, what a person looks like, whose voice, what must stay as it was, anything that costs money, is published, or deletes something. At most four questions at once, each with what you would choose.
@@ -42,4 +42,4 @@ Decide yourself: sizes, seconds, drawings, lens, limits of the checks (keep them
 - No real person's face or voice without their yes; no characters, music or looks of other people's films.
 
 ## Slow or heavy
-A full-size close-up takes about a second a drawing, a scene of a minute ten to twenty minutes. Use `--draft` for motion, bake only the shots you changed, one bake at a time, in the background. `bake/` can always be deleted; `films/<name>/shots`, `voice`, `plates` cannot.
+A close-up of an actor from code takes about a second a drawing at full size, one of a cut plate under a tenth of that; a scene of a minute ten to twenty minutes. Use `--draft` for motion, bake only the shots you changed, one bake at a time, in the background. `bake/` can always be deleted; `films/<name>/shots`, `voice`, `plates` cannot.
