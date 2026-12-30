@@ -39,7 +39,7 @@ Stare plansze i głosy się nie marnują: `kit/unpack.mjs` wyjmuje je z odcinka,
 ## Czego ta paczka nie umie
 
 - Postać z kodu jest prosta i czysta, nie malarska. Najpiękniejsze zbliżenia nadal dają Twoje plansze.
-- Plansza obraca głowę o około 15 stopni i nie chodzi. Do chodzenia jest postać z kodu.
+- Plansza obraca głowę o około 7 stopni i nie chodzi. Do chodzenia jest postać z kodu.
 - Usta są rozłożone w czasie według tekstu, a nie rozpoznane z dźwięku. Przy bardzo bliskim ujęciu trzeba je poprawić ręcznie.
 - Sprawdzone na Windows z kartą NVIDIA. Na Macu i Linuksie powinno działać, ale nikt tego jeszcze nie sprawdził.
 - Czy scena wzrusza albo śmieszy, powie tylko człowiek.

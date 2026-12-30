@@ -32,7 +32,7 @@ Do not polish shot 1 before step 6 is accepted for the whole film. Do one shot o
 | Road | Take it when | Its weak side |
 |---|---|---|
 | **A. Actor from code** (`demo/shots/01…03`) | the person walks, runs, turns, points, comes back in many shots; the face must stay the same from every side | simple drawing; a new person costs an hour or two |
-| **B. Living plate** (`04-plansza`) | a beautiful painted close or half figure speaks, listens, looks | no big turns (about 15 degrees), no steps |
+| **B. Living plate** (`04-plansza`) | a beautiful painted close or half figure speaks, listens, looks | no big turns (about 7 degrees), no steps |
 | **C. Generated clip** (picture to video) | crowds, water, fire, animals, cloth, one gesture without words | faces drift, hands melt, it cannot be corrected, only made again. At most 3 s; begin AND end from plates of the bible |
 | **D. Model and captured motion** (Blender, GLB) | fights, dances, many people from many sides | needs rig and cleaning; render to pictures with the same line and two tones |
 | **E. A still with life** | a view, a thing, a pause | only with a reason, 2 s, and something in it lives |

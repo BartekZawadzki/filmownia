@@ -42,4 +42,4 @@ Decide yourself: sizes, seconds, drawings, lens, limits of the checks (keep them
 - No real person's face or voice without their yes; no characters, music or looks of other people's films.
 
 ## Slow or heavy
-A full-size close-up takes about a second a drawing, a scene of a minute about ten minutes. Use `--draft` for motion, bake only the shots you changed, one bake at a time, in the background. `bake/` can always be deleted; `films/<name>/shots`, `voice`, `plates` cannot.
+A full-size close-up takes about a second a drawing, a scene of a minute ten to twenty minutes. Use `--draft` for motion, bake only the shots you changed, one bake at a time, in the background. `bake/` can always be deleted; `films/<name>/shots`, `voice`, `plates` cannot.
