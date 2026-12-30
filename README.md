@@ -2,11 +2,13 @@
 
 Paczka do robienia filmów animowanych razem z Claude: osiem skilli (instrukcji dla agenta) i mały silnik, który rysuje ujęcia na karcie graficznej i **wypala je raz** do zwykłego wideo.
 
-**Najlepszy obraz dają Twoje własne plansze.** Paczka odcina postać od tła i ożywia samą planszę: usta, powieki, oczy, brwi, głowę, warkocz, światło ognia, śnieg za oknem. Kreska i kolory zostają Twoje.
+![Malowana plansza, która mówi, mruga i rusza głową](docs/mowi.webp)
 
-![Cztery ujęcia z filmu próbnego](docs/latarnik.webp)
+**To jest jedna nieruchoma plansza.** Paczka wyjmuje postać z tła i ożywia sam rysunek: usta, powieki, oczy, brwi, głowę. Kreska i kolory zostają takie, jak je namalowano. Tak samo zadziała z Twoimi planszami.
 
-[docs/latarnik.mp4](docs/latarnik.mp4) to **test mechaniki, nie wzór wyglądu**: 14 sekund narysowane w całości kodem, bez malarza i bez głosu. Sprawdza chód, usta i spójność postaci na nowym komputerze.
+![Cztery ujęcia: rozmowa, zbliżenie, chata z ogniem, zimowa wieś](docs/kadry.webp)
+
+Całość w ruchu, 14 sekund, bez głosu: [docs/pokaz.mp4](docs/pokaz.mp4). W dwóch górnych ujęciach postać mówi, w dwóch dolnych żyje miejsce: płomienie i blask pieca, iskry, śnieg, ruch kamery.
 
 ## Start
 
@@ -57,4 +59,8 @@ Stare plansze i głosy się nie marnują: `kit/unpack.mjs` wyjmuje je z odcinka,
 | `.claude/skills/film-*` | scenopis, gra twarzą, ruch, obraz, dźwięk, wypalanie, sprawdzanie |
 | `kit/film.mjs` | podgląd, wypalanie, sprawdzanie, montaż |
 | `kit/audit.mjs`, `kit/unpack.mjs` | przegląd gotowych filmów, rozpakowanie starego odcinka |
-| `kit/demo` | film próbny, od którego kopiuje się nowy |
+| `kit/demo` | prosty film testowy rysowany kodem: sprawdza chód, usta i kartę graficzną na nowym komputerze. To nie wzór wyglądu |
+
+## Prawa
+
+Kod i skille są na licencji MIT (plik `LICENSE`). Obrazy i film z folderu `docs/` pokazują tylko, co paczka potrafi. Nie są objęte tą licencją i nie wolno ich używać we własnych pracach.
