@@ -28,7 +28,9 @@ Eleven shapes: rest, MBP, FV, SZ, TDNL, KGH, A, E, I, O, U (`MOUTH` in `engine/a
 - One shape a drawing, 12 drawings a second. A quick sound may be lost; the vowel of a stressed syllable and m, b, p may not.
 - Loudness only makes the shape bigger or smaller. It never chooses it.
 - Teeth on S Z E I, tongue on L T D N and A, dark inside, never a red hole with nothing in it.
-- Times: from the voice file and its text the kit puts sentences on the voiced parts and shares the time by the weight of the sounds. That is a guess, good to about 0.1 s in lines under 3 s. For a very close shot write `marks` (`[[0.12,"MBP"],[0.2,"A"],…]`) from a forced aligner or by ear; they win.
+- Times come from the sound: write the words into `text` of `voice/x.json`, run `film.mjs voice` again. `lib/lips.mjs` listens every 10 ms (loudness, hiss, the two centres of the voice) and lays the sounds of the text over it, in order. Measured on a voice whose times were known: the right mouth 84 to 89 % of the time, against 36 to 66 % when time was shared out by the length of the words; in the two lines where every closed mouth could be paired it was off by at most 0.03 s.
+- **The text must be what is said**, every "eee" and every swallowed word. The command warns (`LOW`) when s and sh do not hiss or lips close on a loud sound: wrong words, music under the voice, or two people at once; `check` stays red until it fits, or until you listened and wrote `"sure": true` into the voice file. No music in a voice file.
+- By hand: `marks` (`[[0.12,"MBP"],[0.2,"A"],…]`) and take out `"heard"`; then nothing overwrites them. Without a voice file the kit still shares the time by the words.
 - Shout: jaw, not width. Whisper: the shapes stay, the jaw does not. Weeping: corners down, lower lip up between words.
 
 ## Eyes
@@ -54,7 +56,7 @@ calm, warm, fear, anger, grief, wonder, doubt, tired (`MOOD`). A change takes 0.
 The face is made of the plate's OWN pixels: the painted lash line comes down, the painted iris moves, the painted lip line opens. Never lay small patches of a mouth or an eye over it: patches of 85 x 42 px, blown up three times, were the weakest spot of a series whose plates were 1600 px wide.
 1. A plate with a **shut mouth, open eyes, clear light on the face**, 1600 px wide or more.
 2. `film.mjs grid <film> plates/x.webp` → write `plates/x.split.json` { outline } (30 to 40 points, within 1.5 % of the edge) → `film.mjs split`. Look at both pictures on magenta. Now the head turns and the wall stays; `rig.cut: true`.
-3. Marks, from a grid of the face alone (crop, scaled to 1600): corners of the mouth, `curve` (how far the middle of the shut mouth hangs under its corners), chin, both eyes (the white, not the lashes), distance to the brow, a clean place of skin for the lid (`skin: [x, y]`), neck, radius of the head.
+3. Marks: `film.mjs marks` proposes them from three rough points (`film-plates`); then by the picture it makes: corners of the mouth, `curve` (how far the middle of the shut mouth hangs under its corners), chin, both eyes (the white, not the lashes), distance to the brow, a clean place of skin for the lid (`skin: [x, y]`), neck, radius of the head.
 4. `crisp: true` for the figure, `soft` 1 to 4 for the place behind.
 5. Look at the face cropped, at full size, at: rest, loudest A, half shut, shut, look to the side, each mood.
 
@@ -67,10 +69,10 @@ The face is made of the plate's OWN pixels: the painted lash line comes down, th
 | shadow-coloured lid | another `skin` point |
 | nervous | blinks: at most 6 in 10 s, 1.5 s apart (`check` says so) |
 
-Limits: yaw and pitch 0.15, roll 0.08, one plate = one angle. **A talk needs two sizes of the same plate** (zoom 1.3 and 2.2), and one shot of the listener without words: that shot is where the scene becomes funny or sad. Beards work when the lips can be seen. Hands over the mouth: hear the person from outside the picture.
+Limits: yaw and pitch 0.15, roll 0.08, one plate = one angle. Further: `film-turnaround`. Arms and hands: `film-puppet`. **A talk needs two sizes of the same plate** (zoom 1.3 and 2.2), and one shot of the listener without words: that shot is where the scene becomes funny or sad. Beards work when the lips can be seen. Hands over the mouth: hear the person from outside the picture.
 
 ## Road C: generated clips
 No speaking faces. Lips will not fit, and the next clip has another face. A clip of a person: under 3 s, first and last picture from the same sheet, then compare the last one with the sheet at double size.
 
 ## Done when
-`film.mjs check` has no red in mouth, shapes, open, lips, blink, lids, head; **and** the shot was watched at speed with sound, then without sound: is the feeling still clear?
+`film.mjs check` has no red in heard, mouth, shapes, open, lips, blink, lids, head; **and** the shot was watched at speed with sound, then without sound: is the feeling still clear?

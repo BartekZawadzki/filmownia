@@ -11,23 +11,31 @@ Episodes made the usual way (generated pictures, a script that moves them live i
 So here a film is **drawn slowly once, checked, and shown as plain video.** Live drawing gives 42 ms for a picture; a good one took 870 ms on a laptop card. Baking removes the limit, the stutter and the wait at once.
 
 ## How to work
-1. Read `.claude/skills/film/SKILL.md` first, always. It holds the ten steps, their gates and the choice of road for a shot. Then the chapter of the step you are in, before you change anything:
+1. Read `.claude/skills/film/SKILL.md` first, always. It holds the eleven steps, their gates and the choice of road for a shot. Then the chapter of the step you are in, before you change anything:
 
 | Doing | Read |
 |---|---|
 | script, shot list, camera, cutting | `film-story` |
+| the film as standing pictures with voices, before anything is animated | `film-animatic` |
+| ordering pictures, prompts, the sheet of a person, marks, likeness | `film-plates` |
 | faces, lips, eyes, moods, a painted picture that speaks | `film-acting` |
+| a head that turns further than a glance | `film-turnaround` |
+| arms and hands of a painted person | `film-puppet` |
 | walking, running, gestures, weight | `film-motion` |
+| blows, crowds, animals, water | `film-action` |
 | the same person and light everywhere, colours, plates | `film-picture` |
-| voices, steps, music, loudness, subtitles | `film-sound` |
+| voices, places, things, music, loudness, subtitles | `film-sound` |
+| opening, cards, credits, passages between shots | `film-titles` |
 | the kit, the page, old episodes | `film-bake` |
 | "what is wrong with it", "is it finished" | `film-check` |
+| trailer, upright version, small picture, English, what to ask viewers | `film-release` |
+| the second episode, one look for all | `film-series` |
 
-2. First time on a computer: `node kit/film.mjs doctor`, `node kit/lib/judge.mjs --self-test`, `node kit/lib/split.mjs --self-test`, `node kit/audit.mjs --self-test`, then the demo: `node kit/film.mjs new films/proba`, `still`, `bake --draft`, `check --draft`, `cut --draft`. `check --draft` says DRAFT PASS; FILM PASS comes only from the full size.
+2. First time on a computer: `node kit/film.mjs doctor`, `node kit/film.mjs selftest` (KIT PASS, up to 30 s), then the demo: `node kit/film.mjs new films/proba`, `still`, `bake --draft`, `check --draft`, `cut --draft`. `check --draft` says DRAFT PASS; FILM PASS comes only from the full size.
 3. New work lives in `films/<name>`. Do not change `kit/` for one film; if the engine itself lacks something, say so, change it in a separate step and run the demo again.
 4. Fields of shots, poses, rigs: `kit/REFERENCE.md`. Working examples: `kit/demo/shots/`. Copy one, then change it.
 5. **Look at your pictures.** After every change of a shot: `still` at 4 to 6 moments, open the sheet, name what is wrong, mend, look again. A shot nobody looked at is not done, whatever `check` says.
-6. Voices before pictures. No shot is longer than its idea.
+6. Voices before pictures, and the board (`animatic`) before shots. No shot is longer than its idea.
 7. One shot of each road to the end, shown to the person, before ten are begun.
 
 ## Improving episodes that exist

@@ -34,9 +34,12 @@ A picture that costs a second cannot be live at any price; baked, it costs the v
 ## How it works
 1. A shot is a function of time: `draw(t)` gives layers back, no memory between frames. So any frame can be drawn alone, twice the same.
 2. The oven opens in a browser without a window, on this computer only, draws at double size, and hands raw pixels to ffmpeg.
-3. The name of a baked shot is a mark of its own code, what it imports, the pictures and voices it names, the engine and the size. Nothing changed → "as it was". **Names must stand in quotes as `/film/…` paths**; a name put together from pieces is not seen, and the old shot stays.
+3. The name of a baked shot is a mark of its own code, what it imports, the pictures and voices it names, the engine and the size. Nothing changed → "as it was". **Names must stand in quotes as `/film/…` paths**; of a name put together (`/film/plates/a${n}.png`) every file that begins like it counts.
 4. Same drawing, same picture: figures on twos cost half.
 5. `cut` joins shots, lays voices, steps, air and music, writes H.264 (every device) and AV1 (small), poster, subtitles and the page.
+
+## All commands
+`node kit/film.mjs` prints them. In the order of a film: `voice` · `animatic` (`film-animatic`) · `grid`, `key`, `split`, `marks`, `alike` (`film-plates`) · `parts` (`film-puppet`) · `still`, `bake`, `check`, `cut` · `release` (`film-release`) · `series` (`film-series`). `node kit/film.mjs selftest` runs every self-test of the kit side by side, 10 to 30 s: once on a new computer and after each change of the kit.
 
 ## Rules for a shot
 - No `Math.random`, no clock: `rnd(i, salt)`. Otherwise two bakes differ.
@@ -56,11 +59,13 @@ A picture that costs a second cannot be live at any price; baked, it costs the v
 
 ## Limits, said plainly
 - The actor is made of soft shapes with a drawn face. It gives a clear cel figure, not a painted one; long loose dresses, beards and crowds are work.
-- A plate turns by about 8 degrees and does not walk. Its cut-out leaves a smeared hole behind the figure: right for small moves and a soft place, not for a person who leaves the picture.
+- One plate turns by about 8 degrees; three plates turn from front to profile, behind a blink. Plates do not walk. Their cut-out leaves a smeared hole behind the figure: right for small moves and a soft place, not for a person who leaves the picture.
 - A drawing of a cut plate at 1080p costs 45 to 75 ms (RTX 4050) once made ready: 24 s of film were baked in under a minute. The sample film shows what the machine can do; how it LOOKS is decided by the plates.
 - Tested on Windows with an NVIDIA card. macOS and Linux paths are in `lib/browser.mjs`, not tried. Without a card `FILM_SOFTWARE=1` may work, very slowly.
 - Arms are smooth tubes with one cuff; folds must be added as shapes or hidden by the size of the shot.
-- Mouth times are shared out from the text, not recognised from the sound.
+- Mouth times are found in the sound when the text is right: 84 to 89 % on a clear synthetic Polish voice. Shouting, whispering, singing, music under the voice: not measured.
+- Limbs are flat pieces that turn: no hand that closes, no arm that comes towards the camera.
+- Places, things and music by code are simple and dry. Numbers say they are clean and even; whether they are beautiful, ears say.
 
 ## When it stops
 | Says | Do |

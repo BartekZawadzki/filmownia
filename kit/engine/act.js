@@ -33,7 +33,7 @@ export const MOOD = {
   calm: [.8, .85, 0, 0, 0, 1, .25, 0], warm: [.72, .65, .001, .0015, .0035, 1.08, .6, 0], fear: [1.12, 1.05, .0065, -.0005, -.0025, .62, 0, 0], anger: [.72, .7, -.0055, .0035, -.0025, .85, .2, 0],
   grief: [.6, .8, .007, -.003, -.004, 1, .5, .8], wonder: [1.05, 1, .004, .0045, .001, 1.2, .5, .2], doubt: [.62, .7, -.0025, .003, -.0015, .95, .1, 0], tired: [.5, .8, .001, -.002, -.0015, 1, 0, 0],
 };
-const pick = (M, t) => { const v = M.map(([a, n]) => [a, MOOD[n]]); let i = 0; while (i + 1 < v.length && t >= v[i + 1][0]) i++; const k = i ? ease((t - v[i][0]) / .25) : 1; return i ? v[i - 1][1].map((x, j) => mix(x, v[i][1][j], k)) : v[0][1]; };
+const pick = (M, t) => { const v = M.map(([a, n]) => { if (!MOOD[n]) throw Error(`mood "${n}": there is none of that name; there are ${Object.keys(MOOD).join(', ')}`); return [a, MOOD[n]]; }); let i = 0; while (i + 1 < v.length && t >= v[i + 1][0]) i++; const k = i ? ease((t - v[i][0]) / .25) : 1; return i ? v[i - 1][1].map((x, j) => mix(x, v[i][1][j], k)) : v[0][1]; };
 /** plan: { line?, mood: [[t, name], …], look: [[t, x, y], …], head: [[t, [yaw, pitch, roll]], …], seed }  →  face(t), the same answer for the same t */
 export function perform({ line = null, mood = [[0, 'calm']], look = [[0, 0, 0]], head = [[0, [0, 0, 0]]], seed = 1, blinks = true, listen = false }) {
   const at = line?.at || 0, V = line ? visemes(line) : [], peaks = []; if (line?.env) { const e = line.env, hz = line.hz || 20; let last = -9; for (let i = 1; i < e.length - 1; i++) if (e[i] > .62 && e[i] >= e[i - 1] && e[i] >= e[i + 1] && i / hz - last > .55) { peaks.push(i / hz + at); last = i / hz; } }

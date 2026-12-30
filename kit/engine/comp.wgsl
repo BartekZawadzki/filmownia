@@ -21,10 +21,11 @@ fn inked(q: vec2i) -> vec4f {
 
 // ---- a layer: a picture, moved, scaled, warped; a painted face that lives
 struct Eye { c: vec4f, l: vec4f, s: vec4f };                  // c = x, y, half width, half height | l = shut 0..1, brow up, brow in, brow distance | s = skin: a colour, or with w = 1 the place on the plate to take it from
-struct L { r: vec4f, cam: vec4f, a: vec4f, tint: vec4f, wind: vec4f, m: vec4f, m2: vec4f, dark: vec4f, teeth: vec4f, tongue: vec4f, head: vec4f, turn: vec4f, e: array<Eye, 2>, m3: vec4f, gaze: vec4f, sw: array<vec4f, 2>, swv: vec4f, fire: vec4f, lp: vec4f, lc: vec4f };
+struct L { r: vec4f, cam: vec4f, a: vec4f, tint: vec4f, wind: vec4f, m: vec4f, m2: vec4f, dark: vec4f, teeth: vec4f, tongue: vec4f, head: vec4f, turn: vec4f, e: array<Eye, 2>, m3: vec4f, gaze: vec4f, sw: array<vec4f, 2>, swv: vec4f, fire: vec4f, lp: vec4f, lc: vec4f, j: array<vec4f, 4> };
 // r = x, y, w, h in picture heights | cam = x, y, zoom, aspect | a = alpha, live face, aspect of the picture, time | m = corner left x, y, corner right x, y | m2 = open, corner up, round, chin y
 // head = pivot x, y, radius, breath | turn = yaw, pitch, roll, depth | m3 = curve of the closed mouth, line width, lash height, whole figure | gaze = x, y, -, - | sw = pivot x, y, length, half width (hangs and swings); swv = how far
 // fire = x, y, w, h of flames in the plate | lp = light x, y, reach, how strong | lc = its colour, how strong the flames move
+// j = joints of a cut-out limb, root first: x, y on the plate, radius (half the width of the limb there; under 0 = turns what comes after it and draws nothing; 0 = end), turn in radians, clockwise
 @group(1) @binding(0) var<uniform> l: L;
 @group(1) @binding(1) var T: texture_2d<f32>;
 @group(1) @binding(2) var M: texture_2d<f32>;                  // map: r = depth, g = moves in the wind
@@ -57,6 +58,17 @@ fn live(uv0: vec2f) -> vec4f {
   if (inside) { let ty = (yy + up) / gap; let lw = l.m3.y; c = vec4f(l.dark.rgb, 1.); let tx = x * 1.1; let tb = 1. - .46 * l.tongue.w * (1. - tx * tx); if (ty > tb) { c = vec4f(l.tongue.rgb * select(1., 1.13, ty > tb + .13 && ty < tb + .24 && abs(x) < .42), 1.); } if (yy + up < min(gap * .3, W * .2) * l.teeth.w && abs(x) < .86) { c = vec4f(l.teeth.rgb, 1.); } let ed = min((yy + up) * .75, gap - up - yy); if (ed < lw) { c = vec4f(l.dark.rgb * .22, 1.); } }
   return c;
 }
+fn skinof(uv: vec2f) -> vec4f { if (l.a.y > .5) { return live(uv); } return picture(uv); }
+/* a cut-out limb: each piece is the same plate turned about its joints, seen through a mask that ends in a round cap, so an elbow closes like a hinge and never bends like rubber */
+fn bones(uv: vec2f) -> vec4f {
+  let as_ = vec2f(l.a.z, 1.); var p = uv * as_; var c = vec4f(0.); var drawn = 0; var way = vec2f(0., 1.);
+  for (var k = 0; k < 4; k++) { let J = l.j[k]; if (J.z == 0. || J.z > 5.) { break; } let o = J.xy * as_; let d = p - o; let s = sin(-J.w); let q = cos(J.w); p = o + vec2f(d.x * q - d.y * s, d.x * s + d.y * q); if (J.z < 0.) { continue; }
+    let e = p - o; var see = true; var more = false; if (k < 3) { more = l.j[k + 1].z > 0. && l.j[k + 1].z < 5.; }
+    if (more) { let N = l.j[k + 1].xy * as_; way = normalize(N - o); let t = dot(e, way); see = (t <= length(N - o) || length(p - N) < l.j[k + 1].z) && (drawn == 0 || t >= 0. || length(e) < J.z); } else if (drawn > 0) { see = dot(e, way) >= 0. || length(e) < J.z; }
+    var q2 = p; if (k < 3 && !more && l.j[k + 1].z > 5.) { let B = l.j[k + 1]; let N = B.xy * as_; let w = normalize(N - o); let f = p - N; let a = -B.w * smoothstep(-1.3, 1.3, dot(f, w) / (B.z - 10.)); q2 = N + vec2f(f.x * cos(a) - f.y * sin(a), f.x * sin(a) + f.y * cos(a)); }   /* a wrist bends over its length: a hinge there looks like a bracelet */
+    if (see) { let x = skinof(q2 / as_); c = x + c * (1. - x.a); } drawn++; }
+  return c;
+}
 fn h(p0: vec2f) -> f32 { var p = fract(p0 * vec2f(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 fn no(p: vec2f) -> f32 { let i = floor(p); let q = fract(p); let g = q * q * (3. - 2. * q); return mix(mix(h(i), h(i + vec2f(1., 0.)), g.x), mix(h(i + vec2f(0., 1.)), h(i + 1.), g.x), g.y); }
 fn place(sc: vec2f) -> vec2f { let w = vec2f((sc.x - .5) * l.cam.w, sc.y - .5) / l.cam.z + l.cam.xy; return (w - l.r.xy) / l.r.zw; }
@@ -64,7 +76,7 @@ fn shade(sc: vec2f) -> vec4f {
   var uv = place(sc); let map = textureSampleLevel(M, sm, uv, 0.); let t = l.a.w; let uv0 = uv;
   uv -= l.wind.x * map.g * vec2f(sin(t * 2.1 - uv.y * 5. + uv.x * 3.) + .45 * sin(t * 3.7 + uv.x * 9.), .4 * cos(t * 1.7 + uv.x * 6.)) * .0075 + l.wind.yz * (map.r - .5);
   var burn = 0.; if (l.fire.z > 0.) { let f = (uv0 - l.fire.xy) / l.fire.zw; let c0 = picture(uv0).rgb; burn = smoothstep(0., .12, f.x) * smoothstep(1., .85, f.x) * smoothstep(0., .1, f.y) * smoothstep(1., .9, f.y) * smoothstep(.75, .95, c0.r) * smoothstep(.48, .72, c0.g) * l.lc.w; let n = uv0 * vec2f(l.a.z, 1.); uv += burn * vec2f((no(n * vec2f(26., 17.) + vec2f(0., t * 5.)) - .5) * .02 + (no(n * vec2f(48., 30.) + vec2f(9., t * 8.)) - .5) * .009, (no(n * vec2f(48., 30.) + vec2f(9., t * 8.)) - .5) * .026); }
-  var c = vec4f(0.); if (l.a.y > .5) { c = live(uv); } else { c = picture(uv); }
+  var c = vec4f(0.); if (l.j[0].z != 0.) { c = bones(uv); } else { c = skinof(uv); }
   var g = c.rgb * l.tint.rgb * (1. + burn * (no(vec2f(t * 4., uv0.x * 5.)) - .42) * .5);
   if (l.lp.w > 0.) { let as_ = vec2f(l.a.z, 1.); let d = (l.lp.xy - uv0) * as_; let e = .012; let sl = vec2f(textureSampleLevel(M, sm, uv0 + vec2f(e, 0.), 0.).r - textureSampleLevel(M, sm, uv0 - vec2f(e, 0.), 0.).r, textureSampleLevel(M, sm, uv0 + vec2f(0., e), 0.).r - textureSampleLevel(M, sm, uv0 - vec2f(0., e), 0.).r); let face = clamp(.45 - dot(sl, normalize(d + vec2f(1e-5, 0.))) * 5., 0., 1.6); let fall = exp(-dot(d, d) / (l.lp.z * l.lp.z)); g += (c.rgb * 1.1 + .05 * c.a) * l.lc.rgb * l.lp.w * fall * face; }
   return vec4f(g, c.a) * l.a.x;

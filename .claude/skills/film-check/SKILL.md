@@ -18,6 +18,11 @@ description: 'Finding out what is wrong in an animated film and whether it may g
 | held | the figure is the same drawing too long (a moving camera does not count as life) | motion, story |
 | mouth, shapes, open, lips | the mouth does not say the words | acting |
 | blink, lids, head | doll | acting |
+| heard | the recording is missing, was never read, or its words are not what is said | acting |
+| snap | a joint of a cut-out limb jumps over 43 degrees in one drawing | puppet |
+| swap | the plate of a turning head changes with open eyes | turnaround |
+
+Beside the shots: `animatic` judges the board, `alike` the likeness of plates, `series` the episodes, `release` trailer and subtitles.
 
 `check --draft` ends with DRAFT PASS: good enough to go on, the film is judged at full size. Limits are in `lib/judge.mjs`. Do not move one to get green; write `still: 'reason'` in the shot, or mend it.
 Numbers do not see: ugly, wrong person, hand through a coat, wrong side of the scar, no feeling. That is section 2.
@@ -37,11 +42,15 @@ Then the contact sheet of the whole film (`film-picture`) and the film with eyes
 | like a robot | everything starts and stops together | motion |
 | like dolls | eyes stand, no thought before the line | acting |
 | like a dubbed film | mouth late, or shapes from loudness | acting |
-| like a different person | plates without the sheet | picture |
+| like a different person | plates without the sheet | plates, series |
+| like a photograph with a moving face | body and hands never move | puppet |
+| paper head | one plate turned too far | turnaround |
+| empty behind the voice | no place, no things | sound |
+| scenes that bump into each other | no passage, sound changes with the picture | titles, sound |
 | pasted on | another eye level, light side, no shadow | picture |
 | cheap | grey shade, black lines, everything equally sharp and loud | picture |
 | soft, blocky | small source, low bitrate, scaled up | bake |
-| tiring | music everywhere, equal lengths | sound, story |
+| tiring | music everywhere, equal lengths | sound, animatic |
 | slow to start, jerky | everything packed into the page, composed live | bake |
 
 Mend the first cause, not each place. If the same fault stands in five shots, the bible or the kit is wrong, not the shots.

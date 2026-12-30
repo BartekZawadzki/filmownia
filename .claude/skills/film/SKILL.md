@@ -5,26 +5,27 @@ description: 'The order of work for an animated film, episode or series made wit
 
 # film: the order of work, and the road for every shot
 
-> The first skill of the pack. The others: `film-story`, `film-acting`, `film-motion`, `film-picture`, `film-sound`, `film-bake`, `film-check`. Commands run in the root of the pack.
+> The first skill of the pack. The others: `film-story`, `film-animatic`, `film-plates`, `film-picture`, `film-acting`, `film-turnaround`, `film-puppet`, `film-motion`, `film-action`, `film-sound`, `film-titles`, `film-bake`, `film-check`, `film-release`, `film-series`. Commands run in the root of the pack.
 
 A film is a row of drawings somebody chose. The computer may draw them slowly; the viewer only watches the result.
 
 ## The one rule
 **Nothing is drawn while somebody watches.** Shots are written as code, baked once into pictures, and shown as plain video. That buys any number of milliseconds for a frame, the same film on every screen, checks on every drawing before anybody sees it, and a page that shows its first picture at once.
 
-## Ten steps, each with a gate
+## Eleven steps, each with a gate
 | Step | Make | It is done when |
 |---|---|---|
 | 1 Promise | one sentence: who wants what, what stands in the way, what is different at the end | the maker said yes to the sentence |
-| 2 Bible | `bible.md`: people, places, palette, line, light, lens rules, voices, words not used | every person has a sheet: front, profile, back, five moods (`film-picture`) |
+| 2 Bible | `bible.md`: people, places, palette, line, light, lens rules, voices, words not used | every person has a sheet: front, profile, back, five moods (`film-picture`, `film-plates`); a second episode: `film-series` |
 | 3 Script | lines and what is SEEN, no camera words | read aloud with a clock; a line longer than 12 words is cut in two |
 | 4 Shot list | `shots.md`: number, seconds, size, one idea, who moves, road, sound (`film-story`) | no shot has two ideas; sizes change; a shot over 6 s has a reason |
 | 5 Voices | voice files first, one a line, loudness read (`film.mjs voice`) | heard in order with eyes shut, the story is clear |
-| 6 Animatic | one still a shot at the length of its voice (`film.mjs still`) | a stranger can retell it; mend the story HERE, it is a hundred times cheaper |
-| 7 Shots | acting and motion, one shot at a time (`film-acting`, `film-motion`) | sheet of stills looked at, then a draft bake watched at speed |
+| 6 Animatic | `board.json`, `film.mjs animatic` (`film-animatic`) | BOARD PASS and a stranger can retell it; mend the story HERE, it is a hundred times cheaper |
+| 7 Shots | acting and motion, one shot at a time (`film-acting`, `film-motion`; heads that turn `film-turnaround`, hands `film-puppet`, blows, crowds, animals, water `film-action`) | sheet of stills looked at, then a draft bake watched at speed |
 | 8 Bake | `film.mjs bake` (`film-bake`) | only changed shots were baked |
 | 9 Check | `film.mjs check`, then the eyes of `film-check` | FILM PASS, and a note of who looked |
-| 10 Cut | sound, titles, page (`film-sound`, `film.mjs cut`) | played from the finished page on another device |
+| 10 Cut | sound, titles, passages, page (`film-sound`, `film-titles`, `film.mjs cut`) | played from the finished page on another device |
+| 11 Out | trailer, upright, small picture, English (`film-release`) | RELEASE PASS and the person's yes for the place |
 
 Do not polish shot 1 before step 6 is accepted for the whole film. Do one shot of each road to the very end first: it shows what the rest will cost.
 
@@ -32,7 +33,7 @@ Do not polish shot 1 before step 6 is accepted for the whole film. Do one shot o
 | Road | Take it when | Its weak side |
 |---|---|---|
 | **A. Actor from code** (`demo/shots/01…03`) | the person walks, runs, turns, points, comes back in many shots; the face must stay the same from every side | simple drawing; a new person costs an hour or two |
-| **B. Living plate** (`04-plansza`) | a beautiful painted close or half figure speaks, listens, looks. **When good plates exist this is the road with the best picture** | no big turns (about 8 degrees), no steps |
+| **B. Living plate** (`04-plansza`) | a beautiful painted close or half figure speaks, listens, looks. **When good plates exist this is the road with the best picture** | turns over 8 degrees need two or three plates, no steps |
 | **C. Generated clip** (picture to video) | crowds, water, fire, animals, cloth, one gesture without words | faces drift, hands melt, it cannot be corrected, only made again. At most 3 s; begin AND end from plates of the bible |
 | **D. Model and captured motion** (Blender, GLB) | fights, dances, many people from many sides | needs rig and cleaning; render to pictures with the same line and two tones |
 | **E. A still with life** | a view, a thing, a pause | only with a reason, 2 s, and something in it lives |
