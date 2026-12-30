@@ -1,0 +1,10 @@
+<!doctype html><html lang="{{lang}}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{title}}</title><style>
+*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;min-height:100dvh;display:grid;place-content:center;background:#0d1020;color:#f3ead8;font:18px/1.45 Georgia,"Palatino Linotype",serif}
+main{width:min(100vw,calc((100dvh - 96px)*16/9))}h1{font-size:28px;margin:0;padding:16px}figure{margin:0;position:relative;aspect-ratio:16/9;background:#000}video{width:100%;height:100%;display:block}video::cue{font:600 .9em system-ui,sans-serif}
+button{position:absolute;inset:0;width:100%;border:0;background:none;cursor:pointer}button::before{content:"";position:absolute;left:50%;top:50%;width:92px;height:92px;margin:-46px;border-radius:50%;background:#e2542f}button::after{content:"";position:absolute;left:50%;top:50%;margin:-20px -12px;border:solid transparent;border-width:20px 0 20px 34px;border-left-color:#fff}button:hover::before{background:#f0683f}button:focus-visible{outline:4px solid #f3ead8;outline-offset:-8px}[hidden]{display:none}</style></head><body><main><h1>{{title}}</h1>
+<figure><video poster="poster.webp" preload="none" playsinline>{{av1}}<source src="film.mp4" type="video/mp4">{{track}}</video><button aria-label="Odtwórz: {{title}}"></button></figure></main><script>
+// nothing but the poster is fetched until somebody presses play; then the browser takes the film piece by piece
+const v=document.querySelector('video'),b=document.querySelector('button'),k='film:'+location.pathname;let at=0;try{at=+localStorage[k]||0}catch{}
+b.onclick=()=>{b.hidden=true;v.controls=true;v.play().catch(()=>{b.hidden=false});if(at)v.addEventListener('loadedmetadata',()=>{if(at<v.duration-3)v.currentTime=at},{once:true});v.focus()};
+v.ontimeupdate=()=>{try{localStorage[k]=v.currentTime}catch{}};v.onended=()=>{try{localStorage.removeItem(k)}catch{}};
+</script></body></html>

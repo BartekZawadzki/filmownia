@@ -1,0 +1,12 @@
+export const TAU = Math.PI * 2, clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, k) => a + (b - a) * k, ease = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+export const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]], sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], mul = (a, k) => [a[0] * k, a[1] * k, a[2] * k], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+export const len = a => Math.hypot(...a), norm = a => { const l = len(a) || 1; return mul(a, 1 / l); }, cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], mix3 = (a, b, k) => a.map((v, i) => mix(v, b[i], k));
+// 3x3 as three rows; turn(yaw, pitch, roll): yaw to the actor's left, pitch down, roll to the left shoulder
+export const mm = (A, B) => A.map(r => [0, 1, 2].map(j => r[0] * B[0][j] + r[1] * B[1][j] + r[2] * B[2][j])), mv = (A, v) => A.map(r => dot(r, v)), flip = A => [0, 1, 2].map(i => A.map(r => r[i]));
+export const turn = (y = 0, p = 0, r = 0) => { const c = Math.cos, s = Math.sin; return mm(mm([[c(y), 0, s(y)], [0, 1, 0], [-s(y), 0, c(y)]], [[1, 0, 0], [0, c(p), -s(p)], [0, s(p), c(p)]]), [[c(r), -s(r), 0], [s(r), c(r), 0], [0, 0, 1]]); };
+export const rnd = (n, k = 0) => { const x = Math.sin(n * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };   // the same number for the same question: a film is drawn the same way every time
+// keys [[t, value or list], ...]: rests at both ends of each step, holds before the first and after the last
+export const keys = (K, t) => { if (t <= K[0][0]) return K[0][1]; for (let i = 1; i < K.length; i++) if (t < K[i][0]) { const [a, u] = K[i - 1], [b, v] = K[i], k = ease((t - a) / (b - a)); return Array.isArray(u) ? u.map((x, j) => mix(x, v[j], k)) : mix(u, v, k); } return K.at(-1)[1]; };
+export const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+// two bones from a to the target, the joint on the side of the pole; a target too far is reached for, never stretched to
+export const ik = (a, target, l1, l2, pole) => { let d = sub(target, a), L = len(d); const M = (l1 + l2) * .998, far = Math.max(0, L - M); if (L > M) { d = mul(d, M / L); L = M; } const u = norm(d), x = (l1 * l1 - l2 * l2 + L * L) / (2 * L), y = Math.sqrt(Math.max(0, l1 * l1 - x * x)), n = norm(sub(pole, mul(u, dot(pole, u)))); return { mid: add(a, add(mul(u, x), mul(n, y))), end: add(a, d), far }; };
